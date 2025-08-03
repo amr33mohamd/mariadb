@@ -1,0 +1,109 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font: bold 20px sans-serif; text-anchor: middle; fill: #2c3e50; }
+      .subtitle { font: 14px sans-serif; text-anchor: middle; fill: #34495e; }
+      .container-box { fill: #3498db; stroke: #2980b9; stroke-width: 2; rx: 10; }
+      .container-text { font: bold 14px sans-serif; text-anchor: middle; fill: white; }
+      .port-text { font: 12px sans-serif; text-anchor: middle; fill: white; }
+      .db-text { font: 11px sans-serif; text-anchor: middle; fill: #ecf0f1; }
+      .arrow-red { stroke: #e74c3c; stroke-width: 2; marker-end: url(#arrowhead-red); }
+      .arrow-green { stroke: #27ae60; stroke-width: 2; marker-end: url(#arrowhead-green); marker-start: url(#arrowhead-green-start); }
+      .label { font: 12px sans-serif; text-anchor: middle; fill: #2c3e50; }
+      .repl-label { font: bold 11px sans-serif; text-anchor: middle; fill: #e74c3c; }
+      .bidir-label { font: bold 11px sans-serif; text-anchor: middle; fill: #27ae60; }
+      .host-box { fill: #ecf0f1; stroke: #bdc3c7; stroke-width: 2; rx: 5; }
+      .host-text { font: bold 16px sans-serif; text-anchor: middle; fill: #2c3e50; }
+      .encryption-box { fill: #f39c12; stroke: #e67e22; stroke-width: 2; rx: 8; }
+      .encryption-text { font: 12px sans-serif; text-anchor: middle; fill: white; }
+    </style>
+    
+    <!-- Red arrowhead for unidirectional replication -->
+    <marker id="arrowhead-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 8,3" fill="#e74c3c" stroke="#e74c3c" stroke-width="1"/>
+    </marker>
+    
+    <!-- Green arrowhead for bidirectional replication -->
+    <marker id="arrowhead-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0,0 0,6 8,3" fill="#27ae60" stroke="#27ae60" stroke-width="1"/>
+    </marker>
+    
+    <!-- Green arrowhead for start of bidirectional arrow -->
+    <marker id="arrowhead-green-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto" markerUnits="strokeWidth">
+      <polygon points="8,0 8,6 0,3" fill="#27ae60" stroke="#27ae60" stroke-width="1"/>
+    </marker>
+    
+    <!-- Backup arrow -->
+    <marker id="arrowhead-backup" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto">
+      <polygon points="0,0 0,5 6,2.5" fill="#f39c12" stroke="#f39c12" stroke-width="1"/>
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="400" y="30" class="title">MariaDB Multi-Master Replication Topology</text>
+  <text x="400" y="50" class="subtitle">Oracle Linux UEK with Podman Containers</text>
+  
+  <!-- Host System Box -->
+  <rect x="50" y="80" width="700" height="480" class="host-box"/>
+  <text x="400" y="105" class="host-text">qst-dbadmin.local (Oracle Linux UEK)</text>
+  
+  <!-- Encrypted Partitions Info -->
+  <rect x="70" y="120" width="200" height="60" class="encryption-box"/>
+  <text x="170" y="140" class="encryption-text">LUKS Encrypted Partitions</text>
+  <text x="170" y="155" class="encryption-text">/container (3GB)</text>
+  <text x="170" y="170" class="encryption-text">/backup (2GB)</text>
+  
+  <!-- Backup Info -->
+  <rect x="530" y="120" width="200" height="60" class="encryption-box"/>
+  <text x="630" y="140" class="encryption-text">Automated Backup</text>
+  <text x="630" y="155" class="encryption-text">Daily encrypted backups</text>
+  <text x="630" y="170" class="encryption-text">from MariaDB3 (readonly)</text>
+  
+  <!-- MariaDB1 Container -->
+  <rect x="100" y="220" width="140" height="120" class="container-box"/>
+  <text x="170" y="245" class="container-text">MariaDB1</text>
+  <text x="170" y="265" class="port-text">Port: 3307</text>
+  <text x="170" y="280" class="port-text">Server ID: 1</text>
+  <text x="170" y="300" class="db-text">Databases:</text>
+  <text x="170" y="315" class="db-text">test1, test2</text>
+  <text x="170" y="330" class="db-text">Role: Master/Slave</text>
+  
+  <!-- MariaDB2 Container -->
+  <rect x="330" y="220" width="140" height="120" class="container-box"/>
+  <text x="400" y="245" class="container-text">MariaDB2</text>
+  <text x="400" y="265" class="port-text">Port: 3308</text>
+  <text x="400" y="280" class="port-text">Server ID: 2</text>
+  <text x="400" y="300" class="db-text">Databases:</text>
+  <text x="400" y="315" class="db-text">test1, test2</text>
+  <text x="400" y="330" class="db-text">Role: Master/Slave</text>
+  
+  <!-- MariaDB3 Container -->
+  <rect x="560" y="220" width="140" height="120" class="container-box"/>
+  <text x="630" y="245" class="container-text">MariaDB3</text>
+  <text x="630" y="265" class="port-text">Port: 3309</text>
+  <text x="630" y="280" class="port-text">Server ID: 3</text>
+  <text x="630" y="300" class="db-text">Databases:</text>
+  <text x="630" y="315" class="db-text">test1, test2</text>
+  <text x="630" y="330" class="db-text">Role: Slave (Readonly)</text>
+  
+  <!-- Bidirectional Replication between MariaDB1 and MariaDB2 -->
+  <line x1="240" y1="280" x2="330" y2="280" class="arrow-green"/>
+  <text x="285" y="270" class="bidir-label">Multi-Master</text>
+  
+  <!-- Unidirectional Replication from MariaDB2 to MariaDB3 -->
+  <line x1="470" y1="280" x2="560" y2="280" class="arrow-red"/>
+  <text x="515" y="270" class="repl-label">Read Replica</text>
+  
+  <!-- Backup Arrow from MariaDB3 to Backup -->
+  <path d="M 630 220 Q 650 200 680 180" stroke="#f39c12" stroke-width="2" fill="none" marker-end="url(#arrowhead-backup)"/>
+  <text x="660" y="195" style="font: 10px sans-serif; text-anchor: middle; fill: #f39c12;">Daily Backup</text>
+  
+  <!-- GTID Information -->
+  <rect x="150" y="380" width="500" height="60" class="encryption-box"/>
+  <text x="400" y="405" class="encryption-text">GTID-Based Replication with InnoDB Encryption</text>
+  <text x="400" y="425" class="encryption-text">Global Transaction Identifiers • Automatic Failover • Binary Logging</text>
+  
+  <!-- Security Features -->
+  <rect x="80" y="460" width="640" height="40" class="host-box"/>
+  <text x="400" y="485" class="label">LUKS Disk Encryption • InnoDB Table Encryption • Rootless Podman • Role-Based Access</text>
+</svg>

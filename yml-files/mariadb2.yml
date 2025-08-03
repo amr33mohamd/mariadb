@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  mariadb1:
+    image: mariadb:11.4                # Use MariaDB version 11.4 image
+    container_name: mariadb1           # Name the container 'mariadb1'
+    environment:
+      MARIADB_ROOT_PASSWORD: StrongRootPass1   # Root password (change in production!)
+    volumes:
+      - mariadb2-data:/var/lib/mysql              # Persist database data
+      - ./my2.cnf:/etc/mysql/conf.d/my.cnf:z      # Custom MySQL config (host:container; ':z' for SELinux compatibility)
+      - /home/dbadmin/mariadb-keys/keyfile:/etc/mysql/keys/keyfile:ro   # Encryption keyfile (read-only)
+    ports:
+      - "3307:3306"                   # Expose host port 3307 to container port 3306
+
+volumes:
+  mariadb2-data:                       # Define named volume for MariaDB data

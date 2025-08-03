@@ -1,0 +1,62 @@
+# MariaDB Replication Topology - Text Diagram
+
+```
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │                 Oracle Linux UEK - qst-dbadmin.local                │
+    │                                                                     │
+    │  ┌──────────────────┐            ┌──────────────────┐                │
+    │  │ LUKS Encrypted   │            │ Automated Backup │                │
+    │  │ /container (3GB) │            │ /backup (2GB)    │                │
+    │  │ Database Storage │            │ Encrypted Daily  │                │
+    │  └──────────────────┘            └──────────────────┘                │
+    │                                                                     │
+    │  ┌─────────────────┐    ⟷     ┌─────────────────┐    →    ┌─────────────────┐  │
+    │  │   MariaDB1      │  Multi-  │   MariaDB2      │ Master │   MariaDB3      │  │
+    │  │   Port: 3307    │  Master  │   Port: 3308    │ Slave  │   Port: 3309    │  │
+    │  │   Server ID: 1  │    ⟷     │   Server ID: 2  │   →    │   Server ID: 3  │  │
+    │  │                 │          │                 │        │                 │  │
+    │  │ Databases:      │          │ Databases:      │        │ Databases:      │  │
+    │  │ • test1         │          │ • test1         │        │ • test1         │  │
+    │  │ • test2         │          │ • test2         │        │ • test2         │  │
+    │  │                 │          │                 │        │                 │  │
+    │  │ Role:           │          │ Role:           │        │ Role:           │  │
+    │  │ Master/Slave    │          │ Master/Slave    │        │ Slave (RO)      │  │
+    │  └─────────────────┘          └─────────────────┘        └─────────────────┘  │
+    │                                                                     │
+    │  Features:                                                          │
+    │  • GTID-based replication for consistency                          │
+    │  • InnoDB encryption at rest (AES-256)                            │
+    │  • Binary logging with mixed format                                │
+    │  • Rootless Podman containers                                      │
+    │  • Role-based database users                                       │
+    │  • Automated encrypted backups                                     │
+    └─────────────────────────────────────────────────────────────────────┘
+
+Replication Flow:
+================
+1. MariaDB1 ⟷ MariaDB2: Bi-directional multi-master replication
+   - Both can accept writes
+   - Changes sync in both directions
+   - GTID ensures consistency
+
+2. MariaDB2 → MariaDB3: Unidirectional master-slave replication
+   - MariaDB3 is read-only replica
+   - Used for backups and read queries
+   - Reduces load on primary masters
+
+Users & Permissions:
+===================
+• admin: Full privileges on test1, test2 (MariaDB1, MariaDB2)
+• readonly: SELECT only privileges (MariaDB3 for backups)
+• repl: Replication user for slave connections
+• root: Administrative access (secured per container)
+
+Security Features:
+==================
+• LUKS disk encryption on /container and /backup partitions
+• InnoDB table, log, and temporary table encryption
+• File-based key management with automatic rotation
+• Rootless container execution
+• SSL/TLS ready configuration
+• Disabled local_infile for security
+```
